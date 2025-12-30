@@ -1,0 +1,81 @@
+<div class="container mt-4">
+  <form [formGroup]="transactionForm">
+
+    <div class="card shadow">
+      <div class="card-header bg-primary text-white">
+        Transaction Details (Reactive Form)
+      </div>
+
+      <div class="card-body p-0">
+        <table class="table table-bordered mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Account No</th>
+              <th>Branch</th>
+              <th>Balance</th>
+              <th>Amount</th>
+              <th style="width: 180px;">Action</th>
+            </tr>
+          </thead>
+
+          <tbody formArrayName="rows">
+            <tr *ngFor="let row of rows.controls; let i = index"
+                [formGroupName]="i">
+
+              <td>{{ row.value.accountNo }}</td>
+              <td>{{ row.value.branch }}</td>
+              <td>₹ {{ row.value.balance | number }}</td>
+
+              <td>
+                <input
+                  type="number"
+                  class="form-control"
+                  formControlName="amount"
+                  (input)="calculateTotal()"
+                  [readonly]="!row.value.isEdit">
+              </td>
+
+              <td>
+                <!-- EDIT -->
+                <button
+                  *ngIf="!row.value.isEdit"
+                  type="button"
+                  class="btn btn-sm btn-warning me-1"
+                  (click)="editRow(row)">
+                  Edit
+                </button>
+
+                <!-- SAVE -->
+                <button
+                  *ngIf="row.value.isEdit"
+                  type="button"
+                  class="btn btn-sm btn-success me-1"
+                  (click)="saveRow(row)">
+                  Save
+                </button>
+
+                <!-- CANCEL -->
+                <button
+                  *ngIf="row.value.isEdit"
+                  type="button"
+                  class="btn btn-sm btn-secondary"
+                  (click)="cancelRow(row)">
+                  Cancel
+                </button>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-footer text-end fw-bold">
+        Total Amount :
+        <span class="text-success">
+          ₹ {{ totalAmount | number }}
+        </span>
+      </div>
+
+    </div>
+  </form>
+</div>
